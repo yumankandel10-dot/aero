@@ -1,0 +1,121 @@
+.ar-stage {
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+
+.ar-stage__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.75rem;
+  padding: 0.65rem 1rem;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.ar-stage__title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+}
+
+.ar-stage__viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 58vh, 560px);
+  min-width: 0;
+  background-color: #061019;
+}
+
+.ar-model-viewer {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: transparent;
+  --poster-color: transparent;
+}
+
+.ar-stage__loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background-color: rgba(5, 11, 18, 0.9);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+}
+
+.ar-stage__progress-track {
+  width: min(280px, 80%);
+  height: 8px;
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-primary);
+}
+
+.ar-stage__progress-fill {
+  height: 100%;
+  background-color: var(--accent-primary);
+  transition: width 120ms linear;
+}
+
+.ar-stage__error {
+  height: 100%;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.ar-stage__error svg {
+  color: var(--status-dev);
+}
+
+.ar-stage__error h3 {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.ar-stage__error p {
+  max-width: 48ch;
+  font-size: 0.84rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.ar-stage__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-primary);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+@media (max-width: 767px) {
+  .ar-stage__viewport {
+    height: 360px;
+  }
+}

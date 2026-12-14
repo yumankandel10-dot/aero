@@ -1,0 +1,58 @@
+.blueprint-frame {
+  border: 1px solid var(--border-primary);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-secondary);
+  min-width: 0;
+  width: 100%;
+}
+
+.blueprint-frame__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.6rem 0.95rem;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.blueprint-frame__tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+}
+
+.blueprint-frame__coords {
+  font-size: 1rem;
+  color: var(--accent-secondary);
+}
+
+.blueprint-frame__svg-wrap {
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.blueprint-svg {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  display: block;
+}
+
+.blueprint-frame__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-primary);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}

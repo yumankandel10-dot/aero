@@ -1,0 +1,323 @@
+.ar-page {
+  padding-top: 1rem;
+}
+
+.ar-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 1.05rem;
+  align-items: stretch;
+  margin-bottom: 1.05rem;
+}
+
+.ar-stage-col {
+  display: flex;
+  min-width: 0;
+}
+
+.ar-stage-col > * {
+  width: 100%;
+}
+
+.ar-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ar-controls-col > :last-child {
+  flex: 1;
+}
+
+.ar-lazy-fallback {
+  width: 100%;
+  min-height: 440px;
+  border: 1px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+}
+
+.ar-concept-text {
+  font-size: 0.83rem;
+  color: var(--text-body);
+  line-height: 1.62;
+}
+
+/* AR Launch & Controls */
+.ar-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.ar-launch-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ar-launch-btn {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.84rem;
+}
+
+.ar-launch-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ar-unsupported-box {
+  padding: 0.75rem 0.85rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-left: 2px solid var(--status-dev);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ar-unsupported-box__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--status-dev);
+}
+
+.ar-unsupported-box__head svg {
+  flex-shrink: 0;
+}
+
+.ar-unsupported-box p {
+  font-size: 0.78rem;
+  color: var(--text-body);
+  line-height: 1.55;
+}
+
+.ar-error-alert {
+  padding: 0.7rem 0.85rem;
+  background-color: rgba(236, 194, 120, 0.12);
+  border: 1px solid rgba(236, 194, 120, 0.45);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.ar-error-alert svg {
+  color: var(--status-dev);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ar-preview-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.ar-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.65rem;
+  font-size: 0.73rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: var(--bg-secondary);
+  color: var(--text-body);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-width: 0;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ar-ctrl-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.ar-ctrl-btn--active {
+  background-color: var(--accent-dim);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.ar-env-readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ar-env-readout > div {
+  padding: 0.45rem 0.6rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ar-env-readout span {
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.ar-env-readout strong {
+  font-size: 0.74rem;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+/* Bottom Row: Balanced 2-Column Guide & Compatibility */
+.ar-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+  align-items: stretch;
+}
+
+/* Step-by-Step Instructions */
+.ar-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ar-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.ar-step:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ar-step__num {
+  font-size: 1.18rem;
+  line-height: 1;
+  color: var(--accent-primary);
+  padding: 0.24rem 0.45rem;
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.ar-step__content {
+  min-width: 0;
+}
+
+.ar-step__title {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.ar-step__detail {
+  font-size: 0.76rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+/* Compatibility Matrix */
+.compat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.compat-item {
+  padding: 0.68rem 0.8rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.compat-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.2rem;
+}
+
+.compat-item__platform {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.compat-item__status {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.compat-item__tech {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--accent-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.compat-item__behavior {
+  font-size: 0.76rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.ar-fallback-link {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .ar-top-grid,
+  .ar-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .ar-preview-actions,
+  .ar-env-readout {
+    grid-template-columns: 1fr;
+  }
+}

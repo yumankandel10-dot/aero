@@ -1,0 +1,150 @@
+.drone-viewport {
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+
+.drone-viewport__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.75rem;
+  padding: 0.65rem 1rem;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.drone-viewport__title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+}
+
+.drone-viewport__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(410px, 60vh, 570px);
+  min-width: 0;
+}
+
+.drone-viewport__canvas-wrap {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.drone-viewport__canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.drone-viewport__loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(5, 11, 18, 0.88);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-primary);
+}
+
+.drone-viewport__fallback {
+  height: 100%;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.drone-viewport__fallback svg {
+  color: var(--status-dev);
+}
+
+.drone-viewport__fallback h3 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.drone-viewport__fallback p {
+  max-width: 48ch;
+  font-size: 0.84rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.drone-viewport__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-primary);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* 3D Component Callout Labels (Optional Show Labels Mode) */
+.drone-3d-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.45rem;
+  background-color: rgba(5, 11, 18, 0.9);
+  border: 1px solid var(--border-primary);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-primary);
+  box-shadow: 0 0 8px rgba(5, 11, 18, 0.7);
+}
+
+.drone-3d-label__dot {
+  width: 5px;
+  height: 5px;
+  background-color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.drone-3d-label--active {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: rgba(12, 28, 41, 0.96);
+  box-shadow: var(--glow-phosphor);
+}
+
+.drone-3d-label--axis {
+  border-color: var(--accent-secondary);
+  color: var(--accent-primary);
+  font-size: 0.62rem;
+}
+
+.drone-3d-label--axis-y {
+  border-color: rgba(236, 194, 120, 0.65);
+  color: var(--status-dev);
+  font-size: 0.62rem;
+}
+
+@media (max-width: 767px) {
+  .drone-viewport__stage {
+    height: 360px;
+  }
+}

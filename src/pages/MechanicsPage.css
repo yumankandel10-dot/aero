@@ -1,0 +1,507 @@
+.mechanics-page {
+  padding-top: 1rem;
+}
+
+/* Desktop: Viewport + Controls/Motor Bars sit side-by-side above the fold; Schematic + Edu sit cleanly beneath Viewport */
+.mechanics-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  grid-template-areas:
+    'viewport controls'
+    'edu controls';
+  gap: 1.05rem;
+  align-items: start;
+}
+
+.mechanics-area-viewport {
+  grid-area: viewport;
+  min-width: 0;
+}
+
+.mechanics-area-viewport .drone-viewport__stage {
+  height: clamp(340px, 49vh, 455px);
+}
+
+.mechanics-area-controls {
+  grid-area: controls;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.mechanics-area-controls .panel-card__header {
+  padding: 0.56rem 0.9rem;
+}
+
+.mechanics-area-controls .panel-card__body {
+  padding: 0.7rem 0.9rem;
+}
+
+.mechanics-area-edu {
+  grid-area: edu;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Flight Mode Selectors & Controls */
+.mechanics-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  min-width: 0;
+}
+
+.mechanics-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.mechanics-mode-btn {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.mechanics-mode-btn:hover {
+  border-color: var(--accent-secondary);
+  color: var(--text-primary);
+}
+
+.mechanics-mode-btn--active {
+  background-color: var(--accent-dim);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+  box-shadow: var(--glow-phosphor);
+}
+
+.mechanics-mode-btn__code {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-secondary);
+}
+
+.mechanics-mode-btn--active .mechanics-mode-btn__code {
+  color: var(--accent-primary);
+}
+
+.mechanics-mode-btn__name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Bidirectional Slider */
+.mechanics-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.62rem 0.75rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.mechanics-slider-block__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.mechanics-slider-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-body);
+}
+
+.mechanics-slider-readout {
+  font-size: 1.04rem;
+  line-height: 1;
+  color: var(--accent-primary);
+  padding: 0.12rem 0.42rem;
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-primary);
+}
+
+.flight-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.flight-range-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  border: 1px solid var(--border-primary);
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 1px),
+      var(--accent-secondary) calc(50% - 1px),
+      var(--accent-secondary) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(
+      to right,
+      var(--bg-primary) 0%,
+      rgba(158, 234, 255, 0.28) var(--slider-pos, 50%),
+      var(--bg-primary) var(--slider-pos, 50%),
+      var(--bg-primary) 100%
+    );
+  border-radius: 0;
+}
+
+.flight-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  margin-top: -7px;
+  background-color: var(--accent-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 0;
+  box-shadow: 0 0 8px rgba(158, 234, 255, 0.35);
+}
+
+.flight-range-slider::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-primary);
+  border-radius: 0;
+}
+
+.flight-range-slider::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  background-color: var(--accent-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 0;
+}
+
+.mechanics-slider-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.neutral-snap-btn {
+  padding: 0.12rem 0.42rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  background-color: var(--bg-panel);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-primary);
+  cursor: pointer;
+}
+
+.neutral-snap-btn:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-dim);
+}
+
+.mechanics-polarity-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.1rem;
+  padding-top: 0.42rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mechanics-polarity-guide > div {
+  min-width: 0;
+}
+
+.mechanics-polarity-guide p {
+  font-size: 0.73rem;
+  color: var(--text-body);
+  line-height: 1.48;
+  margin-top: 0.22rem;
+}
+
+.polarity-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  padding: 0.08rem 0.32rem;
+  border: 1px solid var(--border-primary);
+}
+
+.polarity-tag--neg {
+  color: var(--status-dev);
+  border-color: rgba(236, 194, 120, 0.45);
+}
+
+.polarity-tag--pos {
+  color: var(--accent-primary);
+  border-color: rgba(158, 234, 255, 0.45);
+}
+
+.mechanics-action-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.mech-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.45rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: var(--bg-secondary);
+  color: var(--text-body);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-width: 0;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.mech-action-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.mech-action-btn--active {
+  background-color: var(--accent-dim);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Motor Output Indicators */
+.motor-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.motor-card {
+  padding: 0.45rem 0.65rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.motor-card--high {
+  border-color: var(--accent-primary);
+  background-color: rgba(158, 234, 255, 0.06);
+}
+
+.motor-card--low {
+  border-color: var(--border-subtle);
+}
+
+.motor-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.motor-card__id {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-right: 0.3rem;
+}
+
+.motor-card__pos {
+  font-size: 0.7rem;
+  color: var(--text-body);
+}
+
+.motor-card__spin {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.08rem 0.32rem;
+  border: 1px solid var(--border-primary);
+  color: var(--text-muted);
+}
+
+.motor-card__bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.motor-bar-track {
+  position: relative;
+  flex: 1;
+  height: 9px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  min-width: 0;
+}
+
+.motor-bar-hover-mark {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background-color: var(--text-muted);
+  z-index: 2;
+}
+
+.motor-bar-fill {
+  height: 100%;
+  background-color: var(--accent-secondary);
+  transition: width 160ms linear, background-color 160ms linear;
+}
+
+.motor-card--high .motor-bar-fill {
+  background-color: var(--accent-primary);
+}
+
+.motor-card__pct {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--text-primary);
+  min-width: 34px;
+  text-align: right;
+}
+
+.motor-disclaimer {
+  margin-top: 0.65rem;
+  font-size: 0.67rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Rotor Schematic */
+.schematic-panel {
+  border: 1px solid var(--border-subtle);
+  padding: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.mechanics-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+}
+
+.schematic-legend {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--text-body);
+}
+
+/* Educational Breakdown */
+.edu-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.edu-item {
+  padding-bottom: 0.52rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.edu-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.edu-item__label {
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+  margin-bottom: 0.18rem;
+}
+
+.edu-item p {
+  font-size: 0.78rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+/* Tablet & Mobile: stack cleanly in natural reading order */
+@media (max-width: 1080px) {
+  .mechanics-lab-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'viewport'
+      'controls'
+      'edu';
+  }
+
+  .mechanics-area-viewport .drone-viewport__stage {
+    height: 360px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mechanics-area-edu {
+    grid-template-columns: 1fr;
+  }
+
+  .mechanics-mode-grid,
+  .mechanics-action-row,
+  .mechanics-polarity-guide,
+  .motor-bars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .mechanics-mode-grid,
+  .mechanics-action-row,
+  .mechanics-polarity-guide,
+  .motor-bars-grid {
+    grid-template-columns: 1fr;
+  }
+}
